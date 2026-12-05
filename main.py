@@ -99,8 +99,8 @@ async def main():
            ]
     )
     context=await browser.new_context()
-    token=await get_wikidot_token7()
     if not RUSSIAN_BACKEND:
+      token=await get_wikidot_token7()
       await context.add_cookies([{"name":"wikidot_token7","value":token,"url":f'{BASE_URL}/'}])
     async def ftml_server_handler(reader: asyncio.StreamReader,writer: asyncio.StreamWriter):
         await handle_ftml(reader,writer,context)
