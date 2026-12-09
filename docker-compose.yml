@@ -1,0 +1,7 @@
+services:
+  wikidot-live:
+    build: .
+    image: wikidot-live
+    env_file:
+      - ${WL_CONFIG_FILE:?}
+    command: ["./docker-entrypoint.sh","9999"]

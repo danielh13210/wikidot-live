@@ -104,7 +104,7 @@ async def main():
       await context.add_cookies([{"name":"wikidot_token7","value":token,"url":f'{BASE_URL}/'}])
     async def ftml_server_handler(reader: asyncio.StreamReader,writer: asyncio.StreamWriter):
         await handle_ftml(reader,writer,context)
-    server = await asyncio.start_server(ftml_server_handler, '127.0.0.1', int(sys.argv[1]))
+    server = await asyncio.start_server(ftml_server_handler, '0.0.0.0', int(sys.argv[1]))
     try:
       await server.serve_forever()
     finally:
