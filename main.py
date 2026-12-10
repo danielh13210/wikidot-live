@@ -69,10 +69,22 @@ async def get_wikidot_token7():
 
 async def handle_ftml(reader: asyncio.StreamReader,writer: asyncio.StreamWriter,context):
   page=await context.new_page()
+  top_nav_responses=[]
+  def on_response(res):
+    if not res.request.is_navigation_request():
+        return
+    try:
+        frame = res.frame
+    except Exception:
+        return
+    if frame == page.main_frame:
+        top_nav_responses.append(res)
   try:
+    page.on("response", on_response)
     page_id=(await reader.readline()).decode().strip()
-    response=await page.goto(f"{BASE_URL}/{page_id}")
-    if response and not response.ok: raise Exception("Page not found")
+    await page.goto(f"{BASE_URL}/{page_id}")
+    await page.locator("body#html-body").wait_for()
+    if len(top_nav_responses)>=1 and not top_nav_responses[-1].ok: raise Exception("Page not found")
     content=(await get_ftml(page)).encode('utf-8')
     writer.write(content)
     writer.write(b'\n')
