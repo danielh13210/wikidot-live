@@ -14,9 +14,8 @@ async def get_ftml(page):
   await page.locator("#view-source-button").dispatch_event("click")
   if RUSSIAN_BACKEND:
     content=page.locator("#source-code > textarea")
-    await content.wait_for(state="attached")
-    await asyncio.sleep(0.2)
-    return await content.input_value()
+    while (text:=await content.input_value()).strip()=="": await asyncio.sleep(0.2)
+    return text
   else:
     content=page.locator("#action-area > div.page-source")
     await content.wait_for(state="attached")
